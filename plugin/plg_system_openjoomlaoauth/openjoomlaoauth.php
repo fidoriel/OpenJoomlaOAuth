@@ -24,7 +24,7 @@ class plgSystemOpenjoomlaoauth extends JPlugin
         $tab = 0;
         $tables = JFactory::getDbo()->getTableList();
         foreach ($tables as $table) {
-            if (strpos($table, "openjoomla_oauth_config")!==false) {
+            if (strpos($table, "openjoomlaoauth_config")!==false) {
                 $tab = $table;
             }
         }
@@ -36,15 +36,10 @@ class plgSystemOpenjoomlaoauth extends JPlugin
         $applicationName = $customerResult['appname'];
         $linkCheck = $customerResult['login_link_check'];
         if ($linkCheck==1 && $app->isClient('site')) {
-            $linkCondition = <<<EOD
-            <button type="submit" tabindex="0" name="Submit" class="btn btn-primary login-button">
-            EOD;
-            if (stristr($body, $linkCondition)) {
-                if (stristr($body, "user.login")) {
-                    $linkAddPlace="</button><br><a href = ".JURI::root()."?openjoomlarequest=oauthredirect&app_name=".$applicationName."> Click Here For SSO ";
-                    $body = str_replace('</button>', $linkAddPlace . '</a>', $body);
-                    $app->setBody($body);
-                }
+            if (stristr($body, "user.login")) {
+                $linkAddPlace = '<br><a href="' . JURI::root() . '?openjoomlarequest=oauthredirect&app_name=' . urlencode($applicationName) . '"> Click Here For SSO </a>';
+                $body = preg_replace('/(<button[^>]*name="Submit"[^>]*>.*?<\/button>)/is', '$1' . $linkAddPlace, $body, 1);
+                $app->setBody($body);
             }
         }
     }

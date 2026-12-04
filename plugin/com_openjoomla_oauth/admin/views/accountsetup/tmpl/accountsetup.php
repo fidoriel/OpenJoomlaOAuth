@@ -1044,7 +1044,7 @@ function configuration($OauthApp, $appLabel)
     $isAppConfigured = false;
     $oj_oauth_in_header = "checked=true";
     $oj_oauth_in_body   = "";
-    $login_link_check="1";
+    $login_link_check = (isset($attribute['login_link_check']) && $attribute['login_link_check'] == 1) ? 'checked' : '';
     if (isset($attribute['in_header_or_body'])) {
         if ($attribute['in_header_or_body']=='inBody') {
             $oj_oauth_in_header = "";
@@ -1380,6 +1380,7 @@ function configuration($OauthApp, $appLabel)
                                     <div class="oj_boot_col-sm-7">
                                         <input type="checkbox" style='vertical-align: -2px;' name="oj_oauth_in_header" value="1" <?php echo " ".$oj_oauth_in_header; ?>>&nbsp;<?php echo JText::_('COM_OPENJOOMLA_OAUTH_SET_CREDENTIAL_IN_HEADER');?>
                                         <input type="checkbox" style='vertical-align: -2px;' class="oj_table_textbox" name="oj_oauth_body" value="1" <?php echo " ".$oj_oauth_in_body; ?> >&nbsp; <?php echo JText::_('COM_OPENJOOMLA_OAUTH_SET_CREDENTIAL_IN_BODY');?>
+                                        <br><input type="checkbox" style='vertical-align: -2px;' name="login_link_check" value="1" <?php echo " ".$login_link_check; ?>>&nbsp;<?php echo JText::_('COM_OPENJOOMLA_OAUTH_LOGIN_LINK_CHECK');?>
                                     </div>
                                 </div>
                             </div>
